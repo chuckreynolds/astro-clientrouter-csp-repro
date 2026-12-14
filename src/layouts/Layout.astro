@@ -1,0 +1,27 @@
+---
+import { ClientRouter } from 'astro:transitions';
+const { title } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <ClientRouter />
+    <script>
+      // Records the order of events across client-side navigations.
+      window.__log ??= [];
+      window.__csp ??= [];
+      document.addEventListener('astro:page-load', () => window.__log.push(`page-load ${location.pathname}`));
+      document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.effectiveDirective} ${e.blockedURI}`));
+    </script>
+  </head>
+  <body>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/fast/">Inline module</a>
+      <a href="/slow/">Inline module with top-level await</a>
+      <a href="/none/">No inline module</a>
+    </nav>
+    <slot />
+  </body>
+</html>

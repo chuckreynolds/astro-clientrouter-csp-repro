@@ -1,0 +1,16 @@
+{
+  "name": "astro-clientrouter-csp-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "serve": "node serve.mjs",
+    "matrix": "node matrix.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

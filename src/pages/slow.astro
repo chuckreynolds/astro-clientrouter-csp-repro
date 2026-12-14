@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Inline module with top-level await">
+  <h1>Inline module with top-level await</h1>
+  <script is:inline type="module">
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    window.__log.push('inline module ran');
+  </script>
+</Layout>
