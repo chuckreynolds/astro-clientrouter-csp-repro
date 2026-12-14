@@ -6,7 +6,7 @@
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 
 const dist = new URL('./dist/', import.meta.url).pathname;
 const mode = process.env.CSP ?? 'header';
@@ -34,8 +34,9 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  let path = join(dist, decodeURIComponent(url.pathname));
-  if (path.endsWith('/')) path += 'index.html';
+  let path = resolve(dist, `.${decodeURIComponent(url.pathname)}`);
+  if (!path.startsWith(resolve(dist) + sep) && path !== resolve(dist)) return res.writeHead(403).end();
+  if (url.pathname.endsWith('/')) path = join(path, 'index.html');
   try {
     let body = await readFile(path);
     const headers = { 'content-type': types[extname(path)] ?? 'application/octet-stream' };
@@ -47,4 +48,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('not found');
   }
-}).listen(port, () => console.log(`CSP=${mode} http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`CSP=${mode} http://localhost:${port}`));
